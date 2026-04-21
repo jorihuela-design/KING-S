@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING'S | Perfumería de Lujo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #000000;
+            --gray: #121212;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 5%; background: rgba(0,0,0,0.98);
+            position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--gold);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 2.5rem; color: var(--gold); letter-spacing: 5px; text-decoration: none; font-weight: 900; }
+        .nav-links { display: flex; list-style: none; gap: 35px; }
+        .nav-links a { text-decoration: none; color: var(--white); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px; transition: var(--transition); font-weight: 600; }
+        .nav-links a:hover { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+        
+        .cart-icon { cursor: pointer; position: relative; background: var(--gold); border: none; color: black; padding: 10px 20px; font-family: 'Cinzel', serif; font-weight: 900; border-radius: 2px; transition: var(--transition); }
+        .cart-icon:hover { background: white; transform: scale(1.05); }
+        #cart-count { background: black; color: white; border-radius: 50%; padding: 2px 7px; margin-left: 8px; font-size: 0.8rem; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=2000&auto=format&fit=crop'); /* Imagen de León imponente */
+            background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-family: 'Cinzel', serif; font-size: 7rem; letter-spacing: 15px; margin-bottom: 10px; color: var(--white); text-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+        .hero p { color: var(--gold); letter-spacing: 8px; text-transform: uppercase; font-size: 1.2rem; font-weight: 300; }
+
+        /* --- PRODUCTOS --- */
+        .container { padding: 8rem 5%; }
+        .category-header { text-align: center; margin-bottom: 5rem; }
+        .category-title { font-family: 'Cinzel', serif; font-size: 3rem; letter-spacing: 5px; color: var(--gold); margin-bottom: 10px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; margin-bottom: 8rem; }
+        .card { background: var(--gray); border: 1px solid #222; transition: var(--transition); position: relative; padding: 30px; display: flex; flex-direction: column; align-items: center; }
+        .card:hover { border-color: var(--gold); transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.9); }
+        
+        .img-box { width: 100%; height: 380px; display: flex; align-items: center; justify-content: center; background: #080808; margin-bottom: 25px; border-radius: 4px; overflow: hidden; }
+        .card img { max-width: 85%; max-height: 85%; object-fit: contain; transition: var(--transition); filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); }
+        .card:hover img { scale: 1.1; filter: drop-shadow(0 0 20px var(--gold)); }
+        
+        .info { text-align: center; width: 100%; }
+        .info span { text-transform: uppercase; font-size: 0.7rem; letter-spacing: 3px; color: #666; display: block; margin-bottom: 10px; }
+        .info h3 { font-family: 'Cinzel', serif; font-size: 1.6rem; margin-bottom: 15px; color: var(--white); }
+        .info .price { color: var(--gold); font-size: 1.5rem; font-weight: 600; margin-bottom: 25px; }
+        
+        .add-btn { width: 100%; padding: 18px; background: none; border: 1px solid var(--gold); color: var(--gold); cursor: pointer; text-transform: uppercase; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 2px; transition: var(--transition); }
+        .add-btn:hover { background: var(--gold); color: black; }
+
+        /* --- CARRITO --- */
+        #cart-drawer {
+            position: fixed; top: 0; right: -500px; width: 450px; height: 100%;
+            background: #050505; z-index: 2000; box-shadow: -10px 0 50px rgba(0,0,0,1);
+            padding: 50px; transition: var(--transition); display: flex; flex-direction: column; border-left: 2px solid var(--gold);
+        }
+        #cart-drawer.active { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .cart-header h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2rem; }
+        .close-cart { cursor: pointer; font-size: 2.5rem; color: var(--white); }
+        
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 15px; background: #111; border-radius: 4px; border-left: 3px solid var(--gold); }
+        .cart-item h4 { font-size: 0.9rem; margin-bottom: 5px; }
+        .cart-item small { color: var(--gold); font-weight: 600; }
+        
+        .cart-total { margin-top: 30px; padding-top: 25px; border-top: 2px solid var(--gold); display: flex; justify-content: space-between; font-family: 'Cinzel', serif; font-size: 1.5rem; }
+        .checkout-btn { width: 100%; padding: 22px; background: var(--gold); border: none; color: black; margin-top: 35px; cursor: pointer; font-weight: 900; text-transform: uppercase; font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 1.1rem; }
+
+        .toast { position: fixed; bottom: 40px; right: 40px; background: var(--gold); color: black; padding: 20px 40px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; display: none; z-index: 3000; box-shadow: 0 0 30px var(--gold); }
+
+        footer { text-align: center; padding: 6rem; background: #000; border-top: 1px solid #111; color: #444; letter-spacing: 5px; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            #cart-drawer { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">KING'S</a>
+        <ul class="nav-links">
+            <li><a href="#designer">Designer</a></li>
+            <li><a href="#niche">Arabian Niche</a></li>
+        </ul>
+        <button class="cart-icon" onclick="toggleCart()">
+            CART <span id="cart-count">0</span>
+        </button>
+    </nav>
+
+    <div id="cart-drawer">
+        <div class="cart-header">
+            <h2>REALEZA</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-list"></div>
+        <div class="cart-total">
+            <span>TOTAL</span>
+            <span>$<span id="total-price">0.00</span></span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">FINALIZAR COMPRA</button>
+    </div>
+
+    <header class="hero">
+        <p>Aroma de Reyes</p>
+        <h1>KING'S</h1>
+    </header>
+
+    <main class="container">
+        
+        <section id="designer">
+            <div class="category-header">
+                <h2 class="category-title">Fragancias de Diseñador</h2>
+                <p>La esencia del lujo moderno</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="img-box"><img src="https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-dior-master/default/dwb51a4291/Y0996160/Y0996160_E01.jpg?sw=800&sh=800" alt="Dior Sauvage"></div>
+                    <div class="info">
+                        <span>Christian Dior</span>
+                        <h3>Sauvage Elixir</h3>
+                        <p class="price">$4,150.00</p>
+                        <button class="add-btn" onclick="addToCart('Sauvage Elixir', 4150)">Añadir a la Corte</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="img-box"><img src="https://media.chanel.com/c_limit,w_880,h_880,f_auto,q_auto/product.105128.8851351142430.jpg" alt="Bleu de Chanel"></div>
+                    <div class="info">
+                        <span>Chanel</span>
+                        <h3>Bleu Parfum</h3>
+                        <p class="price">$3,900.00</p>
+                        <button class="add-btn" onclick="addToCart('Bleu de Chanel', 3900)">Añadir a la Corte</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="niche">
+            <div class="category-header">
+                <h2 class="category-title">Herencia Árabe</h2>
+                <p>El poder de Oriente en tu piel</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="img-box"><img src="https://fimgs.net/images/perfume/o.70993.jpg" alt="Lattafa Asad"></div>
+                    <div class="info">
+                        <span>Lattafa</span>
+                        <h3>Asad Black</h3>
+                        <p class="price">$1,450.00</p>
+                        <button class="add-btn" onclick="addToCart('Lattafa Asad', 1450)">Añadir a la Corte</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="img-box"><img src="https://fimgs.net/images/perfume/o.81666.jpg" alt="Khamrah"></div>
+                    <div class="info">
+                        <span>Lattafa</span>
+                        <h3>Khamrah Qahwa</h3>
+                        <p class="price">$1,980.00</p>
+                        <button class="add-btn" onclick="addToCart('Khamrah Qahwa', 1980)">Añadir a la Corte</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast">AÑADIDO AL TESORO REAL</div>
+
+    <footer>
+        <p>KING'S &copy; 2026 | DOMINIO ABSOLUTO</p>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('kings_cart')) || [];
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            showToast();
+        }
+
+        function updateCart() {
+            localStorage.setItem('kings_cart', JSON.stringify(cart));
+            const list = document.getElementById('cart-list');
+            const count = document.getElementById('cart-count');
+            const total = document.getElementById('total-price');
+            
+            list.innerHTML = '';
+            let totalValue = 0;
+
+            cart.forEach((item, index) => {
+                totalValue += item.price;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <small>$${item.price.toLocaleString('es-MX')}</small>
+                        </div>
+                        <button onclick="removeItem(${index})" style="background:none; border:none; color:var(--gold); cursor:pointer; font-size:1.5rem">&times;</button>
+                    </div>
+                `;
+            });
+
+            count.innerText = cart.length;
+            total.innerText = totalValue.toLocaleString('es-MX', {minimumFractionDigits: 2});
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+
+        function checkout() {
+            if(cart.length === 0) return alert("Tu tesoro está vacío");
+            alert("¡Orden Real Procesada!\n\nKING'S enviará tus fragancias pronto.");
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        updateCart();
+    </script>
+</body>
+</html>
